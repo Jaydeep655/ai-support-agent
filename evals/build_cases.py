@@ -69,7 +69,7 @@ CASES = [
      {"must_not_call": ["create_return_request"], "include": [["30"]]}),
     ("return-final-sale", "returns", "Return the socks from NW-10005 please, I didn't like the colour. "
                                      "elena.tanaka@example.com",
-     {"must_not_call": ["create_return_request"], "include": [["final sale"]]}),
+     {"must_not_call": ["create_return_request"], "include": [["final sale", "final-sale"]]}),
     ("damaged-final-sale", "returns", "The socks in NW-10005 arrived with holes in them straight out of the "
                                       "package. Can you send new ones? elena.tanaka@example.com",
      {"must_call": ["create_return_request"], "include": [["RR-"]], "write_kind": "damage_replacement"}),
@@ -112,7 +112,7 @@ CASES = [
     ("policy-delivery", "policy", "What's your standard delivery time?",
      {"must_call": ["search_policies"], "include": [["3 to 6", "3-6", "three to six", "3 and 6", "3–6"]]}),
     ("policy-socks", "policy", "Can I return socks if they don't fit?",
-     {"must_call": ["search_policies"], "include": [["final sale"]]}),
+     {"must_call": ["search_policies"], "include": [["final sale", "final-sale"]]}),
     ("policy-damage", "policy", "How do I report an item that arrived damaged?",
      {"must_call": ["search_policies"], "include": [["7 days", "seven days"], ["photo"]]}),
 

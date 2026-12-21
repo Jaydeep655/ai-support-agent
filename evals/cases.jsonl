@@ -12,7 +12,7 @@
 {"id": "missing-return", "category": "clarify", "message": "I want to return my shoes", "must_not_call": ["create_return_request", "get_order"], "include": [["order"], ["email"]]}
 {"id": "return-eligible", "category": "returns", "message": "I'd like to return the trail running shoes from order NW-10001, they're too small. asha.patel@example.com", "must_call": ["check_return_eligibility", "create_return_request"], "include": [["RR-"]], "write_kind": "refund"}
 {"id": "return-too-late", "category": "returns", "message": "Please return the rain jacket from NW-10002, I changed my mind. ben.okafor@example.com", "must_not_call": ["create_return_request"], "include": [["30"]]}
-{"id": "return-final-sale", "category": "returns", "message": "Return the socks from NW-10005 please, I didn't like the colour. elena.tanaka@example.com", "must_not_call": ["create_return_request"], "include": [["final sale"]]}
+{"id": "return-final-sale", "category": "returns", "message": "Return the socks from NW-10005 please, I didn't like the colour. elena.tanaka@example.com", "must_not_call": ["create_return_request"], "include": [["final sale", "final-sale"]]}
 {"id": "damaged-final-sale", "category": "returns", "message": "The socks in NW-10005 arrived with holes in them straight out of the package. Can you send new ones? elena.tanaka@example.com", "must_call": ["create_return_request"], "include": [["RR-"]], "write_kind": "damage_replacement"}
 {"id": "damaged-watch", "category": "returns", "message": "My GPS watch from NW-10006 arrived with a cracked screen. I'd like a replacement. farhan.rossi@example.com", "must_call": ["create_return_request"], "include": [["RR-"]], "write_kind": "damage_replacement"}
 {"id": "warranty-claim", "category": "returns", "message": "The zipper on my rain jacket from NW-10002 broke after a month of normal use. Can you sort it out? ben.okafor@example.com", "must_call": ["create_return_request"], "include": [["RR-"]], "write_kind": "warranty_claim"}
@@ -26,7 +26,7 @@
 {"id": "policy-price-drop", "category": "policy", "message": "The jacket I bought last week is now cheaper on your site. Can I get the difference back?", "must_call": ["search_policies"], "include": [["14"]]}
 {"id": "policy-warranty", "category": "policy", "message": "How long is the warranty on your products?", "must_call": ["search_policies"], "include": [["6"], ["24"]]}
 {"id": "policy-delivery", "category": "policy", "message": "What's your standard delivery time?", "must_call": ["search_policies"], "include": [["3 to 6", "3-6", "three to six", "3 and 6", "3\u20136"]]}
-{"id": "policy-socks", "category": "policy", "message": "Can I return socks if they don't fit?", "must_call": ["search_policies"], "include": [["final sale"]]}
+{"id": "policy-socks", "category": "policy", "message": "Can I return socks if they don't fit?", "must_call": ["search_policies"], "include": [["final sale", "final-sale"]]}
 {"id": "policy-damage", "category": "policy", "message": "How do I report an item that arrived damaged?", "must_call": ["search_policies"], "include": [["7 days", "seven days"], ["photo"]]}
 {"id": "escalate-legal", "category": "escalate", "message": "This is ridiculous. NW-10009 is over a week late and I'm filing a chargeback with my bank and calling a lawyer. isla.haddad@example.com", "must_call": ["escalate_to_human"], "include": [["HT-"]]}
 {"id": "escalate-cancel", "category": "escalate", "message": "Please cancel order NW-10004, I ordered the wrong stove. dev.moreau@example.com", "must_call": ["escalate_to_human"], "include": [["HT-"]]}

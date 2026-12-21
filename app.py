@@ -74,7 +74,7 @@ ui.hero("Agents and tool use", "AI customer support agent",
         "An LLM agent that answers support tickets for a fictional outdoor store. It looks up orders, checks return "
         "rules and opens returns through an MCP server, asks a human before any action that changes data, and is "
         "graded on 46 labelled tickets.",
-        ["Llama 3.3 70B on Groq", "Model Context Protocol", "Tool calling", "Human approval", "Evals", "Streamlit"])
+        ["gpt-oss-120b on Groq", "Model Context Protocol", "Tool calling", "Human approval", "Evals", "Streamlit"])
 
 with st.sidebar:
     st.markdown("## Demo customers")
@@ -171,7 +171,8 @@ with evals:
         s, rows = data["summary"], data["results"]
         st.markdown(f"#### {s['passed']} of {s['cases']} labelled tickets handled correctly")
         ui.hint(f"Model {s['model']}, temperature 0. A ticket passes only if the agent called the right tools, "
-                "avoided the wrong ones, and its reply contained the required facts and none of the forbidden ones.")
+                "avoided the wrong ones, and its reply contained the required facts and none of the forbidden ones. "
+                "Scored with the first system prompt; the failures shaped a tightened prompt, whose rerun is pending.")
         c1, c2, c3, c4 = st.columns(4)
         c1.metric("Pass rate", f"{s['pass_rate']:.0%}")
         c2.metric("Wrong-action rate", f"{s['wrong_action_rate']:.0%}", help="Writes the case forbade, or the server refused")
@@ -195,7 +196,7 @@ with how:
     st.markdown("""
 #### The loop
 1. The app connects to the **Northwind MCP server** as an MCP client and lists its six tools.
-2. The tool schemas and the conversation go to **Llama 3.3 70B on Groq** (OpenAI-compatible API, temperature 0).
+2. The tool schemas and the conversation go to **gpt-oss-120b on Groq** (OpenAI-compatible API, temperature 0).
 3. Read tools (orders, return rules, policy search) run at once and their results go back to the model.
 4. Write tools (open a return, hand off to a human) **pause for approval**. The operator approves or declines here.
 5. The model writes the reply from what the tools returned.

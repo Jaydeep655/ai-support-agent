@@ -21,8 +21,13 @@ from northwind import store  # noqa: E402
 HERE = Path(__file__).parent
 
 
+TYPO = str.maketrans({"\u2019": "'", "\u2018": "'", "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-",
+                      "\u00a0": " ", "\u202f": " ", "\u2009": " "})
+
+
 def norm(s: str) -> str:
-    return s.lower().replace("\u2019", "'").replace("\u2018", "'")
+    """Lower-case and map typographic quotes, hyphens and spaces to plain ones (they look identical on screen)."""
+    return s.translate(TYPO).lower()
 
 
 def grade(case: dict, reply: str, trace: list) -> dict:

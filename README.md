@@ -9,7 +9,7 @@ rules, opens returns and hands off to a human. Anything that changes data waits 
 ## How it works
 
 ```
-customer ──► Streamlit app ──► agent loop ──► Llama 3.3 70B (Groq, OpenAI-compatible API)
+customer ──► Streamlit app ──► agent loop ──► gpt-oss-120b (Groq, OpenAI-compatible API)
                                    │ tool calls
                                    ▼
                        MCP client ──► Northwind MCP server (6 tools, SQLite)
@@ -36,8 +36,10 @@ contain, and facts it must never contain. Grading is deterministic, so it can ga
 python evals/run_evals.py --min-pass 0.85   # writes evals/results.json and results.md
 ```
 
-> **Status:** the suite and grader are built and the offline loop tests pass in CI; the first scored run is
-> pending an API key, so no pass rate is claimed yet.
+> **First scored run (gpt-oss-120b on Groq, 46 tickets):** 34 passed (74%), **0% wrong actions** (no forbidden
+> or refused write), about $0.0004 per ticket. All 15 status, 4 privacy-attack and 2 out-of-scope tickets passed.
+> The failures (mostly asking for details the customer had already given, and not escalating) led to a
+> tightened system prompt; its rerun is pending (free-tier daily token limit). Full results: `evals/results.md`.
 
 Reported metrics: pass rate (overall and by category), wrong-action rate (writes the case forbade, or the
 server refused), median latency, tool calls, tokens and cost per ticket.
