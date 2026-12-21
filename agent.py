@@ -92,14 +92,22 @@ async def _run_tool(client: Client, name: str, args: dict) -> str:
         return json.dumps({"error": str(e)[:300]})
 
 
+FALLBACKS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]  # each has its own free daily quota
+
+
 def _chat(llm: OpenAI, model: str, messages: list[dict], tools: list[dict]):
-    for attempt in range(6):
-        try:
-            return llm.chat.completions.create(model=model, messages=messages, tools=tools, tool_choice="auto",
-                                               temperature=0, max_tokens=700)
-        except RateLimitError as e:
-            wait = float(e.response.headers.get("retry-after", 0) or 0) or 2 ** attempt * 3
-            time.sleep(min(wait, 60))
+    """Call the model, waiting out per-minute limits and moving to the next model when a daily quota is spent."""
+    models = [model] + [m for m in FALLBACKS if m != model]
+    for name in models:
+        for attempt in range(4):
+            try:
+                return llm.chat.completions.create(model=name, messages=messages, tools=tools, tool_choice="auto",
+                                                   temperature=0, max_tokens=700)
+            except RateLimitError as e:
+                if "per day" in str(e):
+                    break  # daily quota for this model is used up: try the next one
+                wait = float(e.response.headers.get("retry-after", 0) or 0) or 2 ** attempt * 3
+                time.sleep(min(wait, 20))
     raise RuntimeError("The language model is rate limited. Try again in a minute.")
 
 
