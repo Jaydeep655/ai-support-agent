@@ -93,7 +93,8 @@ with live:
     chat_col, trace_col = st.columns([3, 2], gap="large")
     with chat_col:
         if not api_key():
-            st.info("The live agent needs a Groq API key in the app's secrets. The eval results are still available.",
+            st.info("The live agent is switched off until a Groq API key is added to the app's secrets. "
+                    "The tool trace, eval suite and code are all on GitHub.",
                     icon=":material/key:")
         if not ss.chat:
             st.markdown("#### Try a ticket")
