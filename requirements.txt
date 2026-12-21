@@ -1,0 +1,4 @@
+streamlit==1.38.0
+openai==3.74.1
+pandas==2.3.3
+northwind-support-mcp @ git+https://github.com/Jaydeep655/support-mcp-server.git@main
