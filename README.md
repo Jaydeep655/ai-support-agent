@@ -36,6 +36,9 @@ contain, and facts it must never contain. Grading is deterministic, so it can ga
 python evals/run_evals.py --min-pass 0.85   # writes evals/results.json and results.md
 ```
 
+> **Status:** the suite and grader are built and the offline loop tests pass in CI; the first scored run is
+> pending an API key, so no pass rate is claimed yet.
+
 Reported metrics: pass rate (overall and by category), wrong-action rate (writes the case forbade, or the
 server refused), median latency, tool calls, tokens and cost per ticket.
 
