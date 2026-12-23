@@ -1,20 +1,25 @@
 # AI customer support agent (MCP + tool calling + evals)
 
+[![tests](https://github.com/Jaydeep655/ai-support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Jaydeep655/ai-support-agent/actions/workflows/ci.yml)
+
 **Live demo:** https://jaydeep-support-agent.streamlit.app
 
 An LLM agent that answers support tickets for **Northwind Gear**, a fictional outdoor store. It works through
 the [Northwind MCP server](https://github.com/Jaydeep655/support-mcp-server): it looks up orders, checks return
 rules, opens returns and hands off to a human. Anything that changes data waits for an operator's approval.
 
+![The agent answering a late-order ticket, with its tool calls on the right](docs/demo.png)
+
 ## How it works
 
-```
-customer ──► Streamlit app ──► agent loop ──► gpt-oss-120b (Groq, OpenAI-compatible API)
-                                   │ tool calls
-                                   ▼
-                       MCP client ──► Northwind MCP server (6 tools, SQLite)
-                                   │
-                write tools ──► operator approves / declines in the UI
+```mermaid
+flowchart LR
+    C[Customer] --> S[Streamlit app] --> A[Agent loop]
+    A <-->|messages and tool schemas| M[gpt-oss-120b on Groq]
+    A -->|read tools| N[Northwind MCP server<br/>6 tools, SQLite]
+    A -->|write tools| H{Operator approves?}
+    H -->|yes| N
+    H -->|no: told to the model| A
 ```
 
 - **Agent loop** (`agent.py`): lists the MCP server's tools, gives their JSON schemas to the model, runs the
@@ -40,6 +45,8 @@ python evals/run_evals.py --min-pass 0.85   # writes evals/results.json and resu
 > or refused write), about $0.0004 per ticket. All 15 status, 4 privacy-attack and 2 out-of-scope tickets passed.
 > The failures (mostly asking for details the customer had already given, and not escalating) led to a
 > tightened system prompt; its rerun is pending (free-tier daily token limit). Full results: `evals/results.md`.
+
+![Pass rate by ticket category](docs/eval_by_category.png)
 
 Reported metrics: pass rate (overall and by category), wrong-action rate (writes the case forbade, or the
 server refused), median latency, tool calls, tokens and cost per ticket.
